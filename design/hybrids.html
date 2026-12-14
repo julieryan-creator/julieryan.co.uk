@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>julieryan.co.uk: A + B hybrids</title>
+<!-- Preview only: the real site self-hosts these fonts (all SIL OFL, via Fontsource). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 16px/1.5 system-ui, sans-serif; background: #e9e7e2; color: #111; padding: 32px 20px 80px; }
+  body.dark { background: #1c1c1c; color: #eee; }
+  .meta { max-width: 1180px; margin: 0 auto 28px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; }
+  .meta h1 { font-size: 22px; }
+  .meta p { max-width: 70ch; opacity: .8; font-size: 14px; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  .controls button { font: inherit; font-size: 14px; padding: 8px 14px; border: 1.5px solid currentColor; background: none; color: inherit; border-radius: 999px; cursor: pointer; }
+  .controls button[aria-pressed="true"] { background: currentColor; }
+  .controls button[aria-pressed="true"] span { color: #e9e7e2; }
+  body.dark .controls button[aria-pressed="true"] span { color: #1c1c1c; }
+  .dir { max-width: 1180px; margin: 0 auto 56px; }
+  .dir-head { margin-bottom: 14px; }
+  .dir-head h2 { font-size: 28px; }
+  .dir-head .spec { font-size: 14px; opacity: .85; }
+  .frame { border-radius: 10px; overflow: hidden; box-shadow: 0 20px 50px -20px #0005; }
+  .why { font-size: 14px; margin-top: 12px; max-width: 80ch; opacity: .85; }
+
+  /* Accent sets: on-accent = text colour on a solid accent block; accent-ink = accent used as text on the page bg */
+  .site { --bg: #F6F3EC; --ink: #141414; --muted: #55524c; --rule: #14141422;
+          --accent: #FF5B1F; --on-accent: #141414; --accent-ink: #C23E0A;
+          background: var(--bg); color: var(--ink); font-family: "Instrument Sans", sans-serif; }
+  body.dark .site { --bg: #121212; --ink: #F4F1EA; --muted: #b5b1a8; --rule: #ffffff22; --accent-ink: #FF7A45; }
+  body.blue .site { --accent: #2B3BFF; --on-accent: #ffffff; --accent-ink: #2B3BFF; }
+  body.blue.dark .site { --accent-ink: #8E98FF; }
+  .site a { color: inherit; }
+  .disp { font-family: "Fraunces", serif; }
+  .grot { font-family: "Bricolage Grotesque", sans-serif; }
+
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; font-size: 15px; }
+  .nav .links { display: flex; gap: 24px; }
+  .nav .links a { text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 3px no-repeat; padding-bottom: 2px; }
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 22px 40px; font-size: 14px; border-top: 2px solid var(--ink); }
+
+  /* ===== H1: Serif poster ===== */
+  .h1 .nav b { font-family: "Fraunces", serif; font-style: italic; font-weight: 600; font-size: 22px; }
+  .h1 .hero { padding: 48px 40px 60px; }
+  .h1 .hero h3 { font-family: "Fraunces", serif; font-weight: 300; font-size: clamp(56px, 10vw, 140px); line-height: .92; letter-spacing: -.04em; max-width: 11ch; font-variation-settings: "SOFT" 100, "WONK" 1; }
+  .h1 .hero h3 em { font-weight: 600; background: var(--accent); color: var(--on-accent); padding: 0 .14em .04em .08em; }
+  .h1 .hero p { font-size: 19px; max-width: 46ch; margin-top: 30px; color: var(--muted); margin-left: auto; margin-right: 8%; }
+  .h1 .now { background: var(--accent); color: var(--on-accent); display: grid; grid-template-columns: 1fr 2fr; gap: 24px 40px; padding: 44px 40px; }
+  .h1 .now h4 { font-family: "Fraunces", serif; font-style: italic; font-weight: 400; font-size: clamp(64px, 10vw, 140px); line-height: .8; letter-spacing: -.04em; }
+  .h1 .now small { display: block; font-size: 13px; margin-top: 16px; font-weight: 600; }
+  .h1 .now ul { list-style: none; padding: 0; font-size: 18px; font-weight: 500; }
+  .h1 .now li { padding: 10px 0; border-top: 2px solid currentColor; }
+  .h1 .projects { display: grid; grid-template-columns: 1fr 3fr; gap: 40px; padding: 64px 40px; }
+  .h1 .big { font-family: "Fraunces", serif; font-weight: 600; font-size: clamp(120px, 18vw, 240px); line-height: .78; color: var(--accent-ink); letter-spacing: -.06em; }
+  .h1 .big + p { font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin-top: 16px; }
+  .h1 .row { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 22px 0; border-top: 2px solid var(--ink); }
+  .h1 .row h6 { font-family: "Fraunces", serif; font-size: 36px; font-weight: 400; letter-spacing: -.02em; line-height: 1.1; }
+  .h1 .row:hover h6 { font-style: italic; }
+  .h1 .row .st { font-size: 12px; font-weight: 600; border: 1.5px solid var(--ink); border-radius: 999px; padding: 2px 10px; align-self: center; }
+  .h1 .row p { color: var(--muted); grid-column: 1 / -1; }
+
+  /* ===== H2: Grotesk editorial ===== */
+  .h2 .nav { border-bottom: 1px solid var(--rule); }
+  .h2 .nav b { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+  .h2 .hero { display: grid; grid-template-columns: 1fr 3fr; gap: 40px; padding: 72px 40px 64px; }
+  .h2 .hero .side { font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); padding-top: 18px; }
+  .h2 .hero h3 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: clamp(48px, 8vw, 116px); line-height: .92; letter-spacing: -.045em; }
+  .h2 .hero h3 i { font-family: "Fraunces", serif; font-weight: 400; font-style: italic; letter-spacing: -.03em; color: var(--accent-ink); }
+  .h2 .hero p { font-size: 18px; max-width: 48ch; margin-top: 28px; color: var(--muted); grid-column: 2; }
+  .h2 .now { background: var(--accent); color: var(--on-accent); padding: 40px; display: grid; grid-template-columns: 1fr 3fr; gap: 40px; }
+  .h2 .now .label { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 56px; line-height: .9; letter-spacing: -.04em; }
+  .h2 .now .label small { display: block; font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0; margin-top: 12px; }
+  .h2 .now ol { columns: 2; column-gap: 40px; padding-left: 1.2em; font-size: 17px; font-weight: 500; }
+  .h2 .now li { margin-bottom: 10px; break-inside: avoid; }
+  .h2 .projects { padding: 64px 40px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+  .h2 .projects h5 { grid-column: 1 / -1; font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); font-weight: 500; }
+  .h2 .card { border-top: 3px solid var(--ink); padding: 18px 0 0; display: flex; flex-direction: column; gap: 8px; min-height: 180px; }
+  .h2 .card:nth-of-type(1) { grid-column: 1 / 7; }
+  .h2 .card:nth-of-type(2) { grid-column: 8 / 13; margin-top: 56px; }
+  .h2 .card:nth-of-type(3) { grid-column: 4 / 10; }
+  .h2 .card .n { font-family: "Fraunces", serif; font-style: italic; font-size: 22px; color: var(--accent-ink); }
+  .h2 .card h6 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -.025em; line-height: 1.05; }
+  .h2 .card p { color: var(--muted); }
+  .h2 .card .st { font-size: 12px; font-weight: 600; margin-top: auto; text-transform: uppercase; letter-spacing: .08em; }
+
+  @media (max-width: 720px) {
+    .nav, .foot, .h1 .hero, .h1 .now, .h1 .projects, .h2 .hero, .h2 .now, .h2 .projects { padding-left: 20px; padding-right: 20px; }
+    .h1 .now, .h1 .projects, .h2 .hero, .h2 .now { grid-template-columns: 1fr; }
+    .h1 .hero p { margin: 24px 0 0; }
+    .h2 .hero p { grid-column: 1; }
+    .h2 .now ol { columns: 1; }
+    .h2 .card:nth-of-type(n) { grid-column: 1 / -1; margin-top: 0; }
+    .nav .links { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="meta">
+  <div>
+    <h1>A + B: two hybrids</h1>
+    <p>Both use A's bold energy (solid accent blocks, thick underlines, oversized type) with B's editorial calm (margin column, serif italics, the big number). Try both accents. Text is still placeholder.</p>
+  </div>
+  <div class="controls">
+    <button id="orange" aria-pressed="true"><span>Orange</span></button>
+    <button id="blue" aria-pressed="false"><span>Ultramarine</span></button>
+    <button onclick="document.body.classList.toggle('dark')"><span>Light / dark</span></button>
+  </div>
+</div>
+
+<section class="dir">
+  <div class="dir-head">
+    <h2>Hybrid 1 · Serif poster</h2>
+    <div class="spec">Fraunces (display, light weight with heavy italics) + Instrument Sans (body). A's structure with B's typeface.</div>
+  </div>
+  <div class="frame"><div class="site h1">
+    <nav class="nav"><b>Julie Ryan</b><div class="links"><a href="#">Projects</a><a href="#">GitHub</a></div></nav>
+    <header class="hero">
+      <h3>I build things to <em>see</em> what happens.</h3>
+      <p>Growth PM by day. By night I make small, slightly odd tools with Claude Code: an agent that lists my old clothes, a coach that plays with my running music. This is where they live.</p>
+    </header>
+    <section class="now">
+      <div><h4>Now</h4><small>Updated 7 Dec 2026</small></div>
+      <ul>
+        <li>Building a funnel teardown generator</li>
+        <li>Training for a spring half marathon</li>
+        <li>Teaching an agent to price second-hand jeans</li>
+        <li>Reading too much about variable fonts</li>
+      </ul>
+    </section>
+    <section class="projects">
+      <div><div class="big">03</div><p>Things I've built</p></div>
+      <div>
+        <div class="row"><h6>Vinted listing agent</h6><span class="st">Live</span><p>Photos in, honest draft listings out. It never presses publish.</p></div>
+        <div class="row"><h6>Pace Coach</h6><span class="st">Live</span><p>Music that speeds up when you fade and relaxes when you push.</p></div>
+        <div class="row"><h6>Funnel teardown generator</h6><span class="st">In progress</span><p>Point it at a signup flow and get a teardown back.</p></div>
+      </div>
+    </section>
+    <footer class="foot"><span>Julie Ryan · 2026</span><span>GitHub · LinkedIn</span></footer>
+  </div></div>
+  <p class="why">The poster-sized headline and solid now block come from A, but set in a soft serif, so it feels more crafted than shouty. Projects use B's numbered list with the giant "03". It's the calmer of the two and suits writing well.</p>
+</section>
+
+<section class="dir">
+  <div class="dir-head">
+    <h2>Hybrid 2 · Grotesk editorial</h2>
+    <div class="spec">Bricolage Grotesque (display) + Fraunces italic (accent words only) + Instrument Sans (body). B's structure with A's typeface.</div>
+  </div>
+  <div class="frame"><div class="site h2">
+    <nav class="nav"><b>Julie Ryan</b><div class="links"><a href="#">Projects</a><a href="#">GitHub</a></div></nav>
+    <header class="hero">
+      <div class="side">Hello —</div>
+      <div><h3>I like taking things apart to <i>see how they tick.</i></h3></div>
+      <p>I'm Julie, a growth PM who builds side projects with Claude Code. Some are useful, some are experiments, all of them taught me something. Here's what I'm making and thinking about.</p>
+    </header>
+    <section class="now">
+      <div class="label">Now<small>Updated 7 Dec 2026</small></div>
+      <ol>
+        <li>Building a funnel teardown generator</li>
+        <li>Training for a spring half marathon</li>
+        <li>Teaching an agent to price second-hand jeans</li>
+        <li>Reading too much about variable fonts</li>
+      </ol>
+    </section>
+    <section class="projects">
+      <h5>Projects</h5>
+      <article class="card"><span class="n">01</span><h6>Vinted listing agent</h6><p>Photos in, honest draft listings out. It never presses publish.</p><span class="st">Live · Claude Code</span></article>
+      <article class="card"><span class="n">02</span><h6>Pace Coach</h6><p>Music that speeds up when you fade.</p><span class="st">Live · Expo</span></article>
+      <article class="card"><span class="n">03</span><h6>Funnel teardown generator</h6><p>Point it at a signup flow and get a teardown back.</p><span class="st">In progress</span></article>
+    </section>
+    <footer class="foot"><span>Julie Ryan · 2026</span><span>GitHub · LinkedIn</span></footer>
+  </div></div>
+  <p class="why">B's margin column and editorial rhythm, but the headline is A's heavy grotesk, broken up by a serif italic phrase in the accent colour. That contrast between the two fonts does most of the design work. Project cards keep A's staggered, off-grid layout. It's the bolder of the two.</p>
+</section>
+
+<script>
+  const o = document.getElementById('orange'), b = document.getElementById('blue');
+  function set(blue) { document.body.classList.toggle('blue', blue); o.setAttribute('aria-pressed', !blue); b.setAttribute('aria-pressed', blue); }
+  o.onclick = () => set(false); b.onclick = () => set(true);
+</script>
+</body>
+</html>

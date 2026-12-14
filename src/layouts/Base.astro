@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+import { site } from '../site';
+import { getProjects, writingIsLive } from '../lib/content';
+// Preload the Latin font files used above the fold, so the headline doesn't jump when fonts arrive.
+import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
+import serifFont from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2?url';
+import bodyFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+}
+
+const { title, description = site.description, image = '/og-default.png', type = 'website', publishedTime } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name}: things I'm building, thinking and doing`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(image, Astro.site);
+
+const hasProjects = (await getProjects()).length > 0;
+const hasWriting = await writingIsLive();
+const path = Astro.url.pathname.replace(/\/$/, '');
+const current = (href: string) => (path === href || path.startsWith(href + '/') ? 'page' : undefined);
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {hasWriting && <link rel="alternate" type="application/rss+xml" title={`${site.name}: writing`} href="/rss.xml" />}
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, julieryan.co.uk`} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? site.name} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="wrap nav" aria-label="Main">
+        <a class="brand" href="/">{site.name}</a>
+        <ul role="list">
+          {hasProjects && <li><a class="link" href="/projects" aria-current={current('/projects')}>Projects</a></li>}
+          {hasWriting && <li><a class="link" href="/writing" aria-current={current('/writing')}>Writing</a></li>}
+          <li><a class="link" href={site.links.github} rel="me">GitHub</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <p>{site.name} · {year}</p>
+        <ul role="list">
+          <li><a class="link" href={site.links.github} rel="me">GitHub</a></li>
+          {site.links.linkedin && <li><a class="link" href={site.links.linkedin} rel="me">LinkedIn</a></li>}
+          {hasWriting && <li><a class="link" href="/rss.xml">RSS</a></li>}
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header { border-bottom: var(--rule-thin) solid var(--color-rule); }
+  .nav {
+    display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-m);
+    justify-content: space-between; align-items: center;
+    padding-block: var(--space-m);
+  }
+  .brand {
+    font-family: var(--font-display); font-weight: 800; font-size: 1.25rem;
+    letter-spacing: -0.03em; text-decoration: none;
+  }
+  ul { display: flex; flex-wrap: wrap; gap: var(--space-m); list-style: none; padding: 0; }
+  [aria-current='page'] { background-size: 100% 100%; color: var(--color-on-accent); }
+  main:focus { outline: none; }
+
+  .site-footer { border-top: var(--rule-thick) solid var(--color-ink); margin-top: var(--space-2xl); }
+  .foot {
+    display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-m);
+    justify-content: space-between; padding-block: var(--space-l);
+    font-size: var(--step--1);
+  }
+</style>

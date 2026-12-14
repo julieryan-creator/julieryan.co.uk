@@ -1,0 +1,191 @@
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/instrument-sans/index.css';
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: var(--leading-body);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+main { flex: 1; }
+img, svg { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* The serif italic: used only for accent words and small labels. */
+.serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+
+.wrap { width: 100%; max-width: var(--max-width); margin-inline: auto; padding-inline: var(--gutter); }
+
+.label {
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+/* Links: a thick accent underline that floods into a highlight on hover. */
+a { color: inherit; }
+.link, .prose a {
+  text-decoration: none;
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% var(--underline);
+  padding-bottom: 1px;
+}
+.link:hover, .prose a:hover { background-size: 100% 100%; color: var(--color-on-accent); }
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -100px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  padding: var(--space-xs) var(--space-s);
+  font-weight: 600;
+  z-index: 10;
+}
+.skip-link:focus { top: var(--space-s); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+::selection { background: var(--color-accent); color: var(--color-on-accent); }
+
+/* Pills for status and tags */
+.pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-pill);
+  padding: 0.1rem 0.6rem;
+  line-height: 1.5;
+}
+.pill--accent { background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent); }
+
+/* Long-form text: project write-ups and posts */
+.prose { max-width: var(--measure); font-size: var(--step-1); }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { font-size: var(--step-3); margin-top: 2em; letter-spacing: -0.03em; }
+.prose h3 { font-size: var(--step-2); margin-top: 1.6em; }
+.prose h2 + *, .prose h3 + * { margin-top: 0.6em; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose li + li { margin-top: 0.35em; }
+.prose li::marker { color: var(--color-accent-ink); }
+.prose blockquote {
+  font-family: var(--font-serif); font-style: italic; font-size: var(--step-2);
+  border-left: var(--rule-thick) solid var(--color-accent); padding-left: var(--space-m);
+}
+.prose code { font-size: 0.9em; background: var(--color-surface); padding: 0.1em 0.3em; border-radius: 4px; }
+.prose pre { background: var(--color-surface); padding: var(--space-m); overflow-x: auto; border-radius: 6px; font-size: var(--step--1); }
+.prose pre code { background: none; padding: 0; }
+.prose img { border-radius: 6px; }
+.prose hr { border: 0; border-top: var(--rule-thick) solid var(--color-ink); }
+
+/* Masked words: each word sits in a clipping box so it can rise into place. */
+.words .w { display: inline-block; overflow: clip; overflow-clip-margin: 0.04em; vertical-align: top; padding: 0 0.12em 0.14em 0; margin: 0 -0.12em -0.14em 0; }
+.words .w > span { display: inline-block; }
+
+/* Big numbers that count up (see .count in the motion block). */
+@property --num { syntax: '<integer>'; inherits: false; initial-value: 0; }
+.count { font-variant-numeric: tabular-nums; }
+
+/* Reading progress bar on long pages. Hidden unless scroll-driven animation is supported. */
+.progress { display: none; }
+
+/* Motion: everything below only runs when reduced motion is off. */
+@media (prefers-reduced-motion: no-preference) {
+  .link, .prose a { transition: background-size var(--duration) var(--ease-out), color var(--duration) var(--ease-out); }
+
+  /* Page-load: fade and lift, staggered with --i. */
+  .reveal { animation: reveal 700ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms); }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(0.6em); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Page-load: headline words rise out of their masks one after another. */
+  .words .w > span { animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(120ms + var(--i, 0) * 70ms); }
+  @keyframes rise {
+    from { transform: translateY(110%) rotate(4deg); }
+    to { transform: none; }
+  }
+
+  /* Page-load: the orange band wipes open from the left. */
+  .wipe { animation: wipe 1100ms cubic-bezier(0.65, 0, 0.35, 1) 450ms both; }
+  @keyframes wipe {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+
+  /* Big numbers count up from zero to --to. */
+  .count { animation: count 1400ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both; counter-reset: num var(--num); }
+  .count > span { display: none; }
+  .count::after { content: counter(num, decimal-leading-zero); }
+  .count--plain::after { content: counter(num); }
+  @keyframes count { from { --num: 0; } to { --num: var(--to); } }
+
+  /* Scroll-driven: sections and cards ease in as they enter the viewport.
+     Browsers without scroll timelines just show everything. */
+  @supports (animation-timeline: view()) {
+    .scroll-in {
+      animation: scroll-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @keyframes scroll-in {
+      from { opacity: 0; transform: translateY(3rem); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Thin accent bar at the top that fills as you read. */
+    .progress {
+      display: block; position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 20;
+      background: var(--color-accent); transform-origin: 0 50%;
+      animation: progress linear both; animation-timeline: scroll(root);
+    }
+    @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+
+  /* Cross-page transitions (no JavaScript): pages cross-fade and a project's
+     title morphs from its card into the project page heading. */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 220ms var(--ease-out) both vt-out; }
+  ::view-transition-new(root) { animation: 380ms var(--ease-out) 60ms both vt-in; }
+  ::view-transition-group(*) { animation-duration: 450ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes vt-out { to { opacity: 0; transform: translateY(-0.75rem); } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(0.75rem); } }
+}

@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, formatDate, readingTime } from '../../lib/content';
+
+// /writing is only built once there's at least one visible post.
+// (Drafts count in `npm run dev`, never in the live build.)
+export async function getStaticPaths() {
+  return (await getPosts()).length > 0 ? [{ params: { index: undefined } }] : [];
+}
+
+const posts = await getPosts();
+---
+<Base title="Writing" description="Notes from Julie Ryan on building things, product and whatever else is on her mind.">
+  <section class="wrap head">
+    <p class="label reveal">Writing —</p>
+    <h1 class="reveal" style="--i: 1">Notes on things I'm <span class="serif accent">figuring out</span></h1>
+  </section>
+
+  <ol class="wrap posts" role="list">
+    {posts.map((post) => (
+      <li>
+        <article>
+          <h2><a href={`/writing/${post.id}`}>{post.data.title}</a></h2>
+          <p class="summary">{post.data.summary}</p>
+          <p class="meta">
+            <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time> · {readingTime(post.body)}
+            {post.data.draft && <span class="pill">Draft</span>}
+          </p>
+        </article>
+      </li>
+    ))}
+  </ol>
+</Base>
+
+<style>
+  .head { display: grid; grid-template-columns: 1fr 3fr; gap: var(--space-l); padding-block: var(--space-2xl) var(--space-xl); }
+  .head .label { padding-top: 0.8rem; }
+  h1 { font-size: var(--step-4); letter-spacing: -0.04em; max-width: 16ch; }
+  .accent { color: var(--color-accent-ink); }
+  .posts { list-style: none; }
+  .posts li { border-top: var(--rule-thick) solid var(--color-ink); padding-block: var(--space-l); }
+  article { display: grid; grid-template-columns: 1fr 3fr; gap: var(--space-xs) var(--space-l); }
+  article > * { grid-column: 2; }
+  .meta { grid-column: 1; grid-row: 1; font-size: var(--step--1); color: var(--color-muted); padding-top: 0.5rem; display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
+  h2 { font-size: var(--step-3); letter-spacing: -0.03em; }
+  h2 a { text-decoration: none; position: relative; }
+  h2 a::after { content: ''; position: absolute; inset: 0; }
+  li { position: relative; }
+  h2 a:hover { color: var(--color-accent-ink); }
+  .summary { color: var(--color-muted); max-width: 55ch; }
+
+  @media (max-width: 48rem) {
+    .head, article { grid-template-columns: 1fr; }
+    article > *, .meta { grid-column: 1; }
+    .meta { grid-row: auto; padding-top: 0; }
+  }
+</style>

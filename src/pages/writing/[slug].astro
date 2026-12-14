@@ -1,0 +1,61 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, formatDate, readingTime, type Post } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getPosts(); // newest first
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+const { post, newer, older } = Astro.props as { post: Post; newer?: Post; older?: Post };
+const { title, summary, date, tags, draft } = post.data;
+const { Content } = await render(post);
+---
+<Base title={title} description={summary} type="article" publishedTime={date}>
+  <div class="progress" aria-hidden="true"></div>
+  <article>
+    <header class="wrap head">
+      <p class="meta reveal">
+        <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time> · {readingTime(post.body)}
+        {draft && <span class="pill">Draft</span>}
+      </p>
+      <h1 class="reveal" style="--i: 1">{title}</h1>
+      <p class="summary serif reveal" style="--i: 2">{summary}</p>
+    </header>
+
+    <div class="wrap">
+      <div class="body"><div class="prose"><Content /></div></div>
+      {tags.length > 0 && <p class="tags">{tags.map((t) => <span>#{t}</span>)}</p>}
+    </div>
+  </article>
+
+  {(newer || older) && (
+    <nav class="wrap pager" aria-label="More writing">
+      {older ? <a class="older" href={`/writing/${older.id}`} rel="prev"><span class="label">Previous</span><span class="t">{older.data.title}</span></a> : <span />}
+      {newer && <a class="newer" href={`/writing/${newer.id}`} rel="next"><span class="label">Next</span><span class="t">{newer.data.title}</span></a>}
+    </nav>
+  )}
+</Base>
+
+<style>
+  .head { padding-block: var(--space-2xl) var(--space-l); }
+  .meta { font-size: var(--step--1); color: var(--color-muted); display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
+  h1 { font-size: var(--step-hero); line-height: var(--leading-tight); letter-spacing: var(--tracking-display); margin-top: var(--space-m); max-width: 16ch; }
+  .summary { font-size: var(--step-3); line-height: 1.2; color: var(--color-accent-ink); margin-top: var(--space-m); max-width: 32ch; }
+  .body { padding-top: var(--space-l); border-top: var(--rule-thick) solid var(--color-ink); }
+  .tags { max-width: var(--measure); margin-top: var(--space-l); display: flex; flex-wrap: wrap; gap: var(--space-s); color: var(--color-muted); font-size: var(--step--1); }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-l); margin-top: var(--space-2xl); }
+  .pager a { display: flex; flex-direction: column; gap: var(--space-2xs); text-decoration: none; border-top: var(--rule-thick) solid var(--color-ink); padding-top: var(--space-s); }
+  .pager .newer { text-align: right; align-items: flex-end; }
+  .pager .t { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); letter-spacing: -0.02em; line-height: 1.15; }
+  .pager a:hover .t { color: var(--color-accent-ink); }
+  .older .label::before { content: '← '; }
+  .newer .label::after { content: ' →'; }
+
+  @media (max-width: 40rem) { .pager { grid-template-columns: 1fr; } .pager .newer { text-align: left; align-items: flex-start; } }
+</style>

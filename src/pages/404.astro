@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="This page doesn't exist.">
+  <section class="wrap lost">
+    <p class="big count count--plain" style="--to: 404" aria-hidden="true"><span>404</span></p>
+    <div>
+      <h1 class="reveal" style="--i: 1">Nothing to <span class="serif accent">see here.</span></h1>
+      <p class="reveal" style="--i: 2">This page doesn't exist, or it moved while I was tinkering.</p>
+      <p class="reveal" style="--i: 3"><a class="link home" href="/">Go to the homepage</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost { padding-block: var(--space-2xl); display: grid; gap: var(--space-l); }
+  .big { font-family: var(--font-display); font-weight: 800; font-size: var(--step-giant); line-height: 0.8; letter-spacing: -0.07em; color: var(--color-accent-ink); }
+  h1 { font-size: var(--step-4); letter-spacing: -0.04em; }
+  .accent { color: var(--color-accent-ink); }
+  p { font-size: var(--step-1); color: var(--color-muted); margin-top: var(--space-m); max-width: 40ch; }
+  .home { font-weight: 600; color: var(--color-ink); }
+</style>

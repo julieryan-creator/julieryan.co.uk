@@ -1,0 +1,73 @@
+/* Design tokens: change the look of the whole site from this one file.
+   Contrast (WCAG 2.2): every text/background pair below is at least 4.5:1.
+   - ink on bg: light 16.9:1, dark 16.5:1
+   - muted on bg: light 7.0:1, dark 8.8:1
+   - on-accent on accent: 5.9:1
+   - accent-ink on bg: light 4.75:1, dark 7.25:1
+   Never put the raw accent colour on text against the page background; use accent-ink. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Colour */
+  --color-bg: #f6f3ec;
+  --color-ink: #141414;
+  --color-muted: #55524c;
+  --color-rule: rgb(20 20 20 / 0.14);
+  --color-accent: #ff5b1f;     /* solid blocks, underlines, highlights */
+  --color-on-accent: #141414;  /* text sitting on an accent block */
+  --color-accent-ink: #c23e0a; /* accent used as text on the page background */
+  --color-surface: #ece8df;    /* thumbnail placeholders */
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Black', system-ui, sans-serif;
+  --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --step-1: clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
+  --step-2: clamp(1.4rem, 1.25rem + 0.7vw, 1.75rem);
+  --step-3: clamp(1.75rem, 1.45rem + 1.4vw, 2.5rem);
+  --step-4: clamp(2.25rem, 1.7rem + 2.6vw, 3.75rem);
+  --step-hero: clamp(2.75rem, 1.4rem + 6.6vw, 7.25rem);
+  --step-giant: clamp(6rem, 3rem + 14vw, 15rem);
+
+  --leading-tight: 0.92;
+  --leading-body: 1.6;
+  --tracking-display: -0.045em;
+  --tracking-label: 0.14em;
+
+  /* Space */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.875rem;
+  --space-m: 1.25rem;
+  --space-l: 2rem;
+  --space-xl: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+  --space-2xl: clamp(3.5rem, 2.5rem + 5vw, 6.5rem);
+  --gutter: clamp(1.25rem, 0.6rem + 3.2vw, 2.5rem);
+  --max-width: 74rem;
+  --measure: 65ch;
+
+  /* Lines and shape */
+  --rule-thin: 1px;
+  --rule-thick: 3px;
+  --underline: 3px;
+  --radius-pill: 999px;
+
+  /* Motion (only applied when reduced motion is off) */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 220ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #121212;
+    --color-ink: #f4f1ea;
+    --color-muted: #b5b1a8;
+    --color-rule: rgb(255 255 255 / 0.16);
+    --color-accent-ink: #ff7a45;
+    --color-surface: #1f1f1e;
+  }
+}

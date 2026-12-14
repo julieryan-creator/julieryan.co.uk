@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>julieryan.co.uk: three visual directions</title>
+<!-- Preview only: the real site self-hosts these fonts (all SIL OFL, via Fontsource). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,600&family=Public+Sans:wght@400;500;600&family=Unbounded:wght@500;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 16px/1.5 system-ui, sans-serif; background: #e9e7e2; color: #111; padding: 32px 20px 80px; }
+  body.dark { background: #1c1c1c; color: #eee; }
+  .meta { max-width: 1180px; margin: 0 auto 28px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; }
+  .meta h1 { font-size: 22px; }
+  .meta p { max-width: 70ch; opacity: .8; font-size: 14px; }
+  .meta button { font: inherit; font-size: 14px; padding: 8px 14px; border: 1.5px solid currentColor; background: none; color: inherit; border-radius: 999px; cursor: pointer; }
+  .dir { max-width: 1180px; margin: 0 auto 56px; }
+  .dir-head { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin-bottom: 14px; align-items: baseline; }
+  .dir-head h2 { font-size: 28px; }
+  .dir-head .spec { font-size: 14px; opacity: .85; }
+  .swatches { display: flex; gap: 8px; grid-column: 1 / -1; flex-wrap: wrap; }
+  .sw { display: flex; align-items: center; gap: 6px; font-size: 12px; font-family: ui-monospace, monospace; }
+  .sw i { width: 22px; height: 22px; border-radius: 4px; border: 1px solid #8884; display: inline-block; }
+  .frame { border-radius: 10px; overflow: hidden; box-shadow: 0 20px 50px -20px #0005; }
+  .why { font-size: 14px; margin-top: 12px; max-width: 80ch; opacity: .85; }
+
+  /* ===== Shared sketch structure ===== */
+  .site { background: var(--bg); color: var(--ink); font-family: var(--body); }
+  .site a { color: inherit; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; font-size: 15px; }
+  .nav .links { display: flex; gap: 24px; }
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 22px 40px; font-size: 14px; }
+
+  /* ===== A: Signal (poster) ===== */
+  .a { --bg: #F4F1EA; --ink: #121212; --accent: #FF5B1F; --muted: #55524c;
+       --display: "Bricolage Grotesque", sans-serif; --body: "Instrument Sans", sans-serif; }
+  body.dark .a { --bg: #121212; --ink: #F4F1EA; --muted: #b5b1a8; }
+  .a .nav b { font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+  .a .nav .links a { text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 3px no-repeat; padding-bottom: 2px; }
+  .a .hero { padding: 40px 40px 56px; }
+  .a .hero h3 { font-family: var(--display); font-weight: 800; font-size: clamp(56px, 9.5vw, 132px); line-height: .9; letter-spacing: -.045em; max-width: 11ch; }
+  .a .hero h3 em { font-style: normal; background: var(--accent); color: #121212; padding: 0 .12em; margin-left: -.04em; }
+  .a .hero p { font-size: 19px; max-width: 46ch; margin-top: 28px; color: var(--muted); }
+  .a .now { background: var(--accent); color: #121212; display: grid; grid-template-columns: 1fr 2fr; gap: 24px 40px; padding: 40px; }
+  .a .now h4 { font-family: var(--display); font-weight: 800; font-size: clamp(64px, 10vw, 140px); line-height: .8; letter-spacing: -.05em; }
+  .a .now small { display: block; font-size: 13px; margin-top: 14px; font-weight: 600; }
+  .a .now ul { list-style: none; padding: 0; font-size: 18px; font-weight: 500; }
+  .a .now li { padding: 10px 0; border-top: 2px solid #121212; }
+  .a .projects { padding: 56px 40px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+  .a .projects h5 { grid-column: 1 / -1; font-family: var(--display); font-size: 15px; text-transform: uppercase; letter-spacing: .12em; }
+  .a .card { border: 2px solid var(--ink); padding: 22px; display: flex; flex-direction: column; gap: 8px; min-height: 220px; }
+  .a .card:nth-of-type(1) { grid-column: 1 / 8; }
+  .a .card:nth-of-type(2) { grid-column: 8 / 13; margin-top: 48px; }
+  .a .card:nth-of-type(3) { grid-column: 3 / 10; }
+  .a .card .n { font-family: var(--display); font-weight: 800; font-size: 48px; line-height: 1; color: var(--accent); }
+  .a .card h6 { font-family: var(--display); font-weight: 700; font-size: 28px; letter-spacing: -.02em; }
+  .a .tag { font-size: 12px; font-weight: 600; border: 1.5px solid var(--ink); border-radius: 999px; padding: 2px 10px; align-self: flex-start; margin-top: auto; }
+  .a .foot { border-top: 2px solid var(--ink); }
+
+  /* ===== B: Margin (editorial serif) ===== */
+  .b { --bg: #FAF8F3; --ink: #15151A; --accent: #2B3BFF; --accent-ink: #2B3BFF; --muted: #56565f; --rule: #15151a22;
+       --display: "Fraunces", serif; --body: "Public Sans", sans-serif; }
+  body.dark .b { --bg: #101014; --ink: #EEECE6; --accent: #2B3BFF; --accent-ink: #8E98FF; --muted: #a9a8b0; --rule: #ffffff22; }
+  .b .nav { border-bottom: 1px solid var(--rule); }
+  .b .nav b { font-family: var(--display); font-style: italic; font-weight: 600; font-size: 22px; }
+  .b .nav .links a { text-decoration: underline; text-decoration-color: var(--accent-ink); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .b .hero { display: grid; grid-template-columns: 1fr 3fr; gap: 40px; padding: 72px 40px 64px; }
+  .b .hero .side { font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); padding-top: 18px; }
+  .b .hero h3 { font-family: var(--display); font-weight: 300; font-size: clamp(48px, 7.5vw, 104px); line-height: .98; letter-spacing: -.03em; font-variation-settings: "SOFT" 100, "WONK" 1; }
+  .b .hero h3 i { color: var(--accent-ink); font-weight: 600; }
+  .b .hero p { font-size: 18px; max-width: 48ch; margin-top: 28px; color: var(--muted); grid-column: 2; }
+  .b .now { background: var(--accent); color: #fff; padding: 44px 40px; display: grid; grid-template-columns: 1fr 3fr; gap: 40px; }
+  .b .now .label { font-family: var(--display); font-style: italic; font-size: 44px; line-height: 1; }
+  .b .now .label small { display: block; font-family: var(--body); font-style: normal; font-size: 13px; margin-top: 12px; opacity: .9; }
+  .b .now ol { columns: 2; column-gap: 40px; padding-left: 1.2em; font-size: 17px; }
+  .b .now li { margin-bottom: 10px; break-inside: avoid; }
+  .b .projects { display: grid; grid-template-columns: 1fr 3fr; gap: 40px; padding: 64px 40px; }
+  .b .big { font-family: var(--display); font-weight: 600; font-size: clamp(120px, 18vw, 240px); line-height: .78; color: var(--accent-ink); letter-spacing: -.06em; }
+  .b .big + p { font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin-top: 16px; }
+  .b .row { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 22px 0; border-top: 1px solid var(--rule); }
+  .b .row:last-child { border-bottom: 1px solid var(--rule); }
+  .b .row h6 { font-family: var(--display); font-size: 34px; font-weight: 400; letter-spacing: -.02em; line-height: 1.1; }
+  .b .row:hover h6 { font-style: italic; }
+  .b .row .st { font-size: 13px; color: var(--muted); align-self: center; }
+  .b .row p { color: var(--muted); grid-column: 1 / -1; }
+  .b .foot { border-top: 1px solid var(--rule); color: var(--muted); }
+
+  /* ===== C: Night shift (wide grotesk, dark-first) ===== */
+  .c { --bg: #F2F2EC; --ink: #0E0F0C; --accent: #C8F031; --accent-ink: #4A5A00; --muted: #4c4d46; --panel: #0E0F0C; --panel-ink: #F2F2EC;
+       --display: "Unbounded", sans-serif; --body: "Atkinson Hyperlegible", sans-serif; }
+  body.dark .c { --bg: #0E0F0C; --ink: #F2F2EC; --accent-ink: #C8F031; --muted: #b2b3aa; --panel: #1b1c18; }
+  .c .nav b { font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .02em; text-transform: uppercase; }
+  .c .nav .links a { text-decoration: none; position: relative; }
+  .c .nav .links a::before { content: "→ "; color: var(--accent-ink); }
+  .c .hero { padding: 48px 40px 0; position: relative; }
+  .c .hero h3 { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 7.2vw, 100px); line-height: .95; text-transform: uppercase; letter-spacing: -.03em; }
+  .c .hero h3 span { display: block; }
+  .c .hero h3 span:nth-child(2) { padding-left: 1.4em; }
+  .c .hero h3 mark { background: var(--accent); color: #0E0F0C; padding: 0 .1em; }
+  .c .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; margin-top: 48px; }
+  .c .split p { padding: 32px 40px; font-size: 19px; max-width: 44ch; color: var(--muted); }
+  .c .now { background: var(--panel); color: var(--panel-ink); padding: 32px; border-top-left-radius: 28px; }
+  .c .now header { display: flex; justify-content: space-between; align-items: center; font-family: var(--display); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+  .c .now header span { background: var(--accent); color: #0E0F0C; padding: 4px 10px; border-radius: 999px; font-family: var(--body); text-transform: none; letter-spacing: 0; font-weight: 700; }
+  .c .now ul { list-style: none; padding: 0; margin-top: 18px; font-size: 17px; }
+  .c .now li { padding: 9px 0; border-bottom: 1px dashed #ffffff33; display: flex; gap: 12px; }
+  .c .now li b { color: var(--accent); font-family: var(--display); font-size: 12px; padding-top: 4px; min-width: 2.4em; }
+  .c .projects { padding: 56px 40px; }
+  .c .projects h5 { font-family: var(--display); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 18px; }
+  .c .strip { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; }
+  .c .tile { border-radius: 18px; padding: 22px; min-height: 230px; display: flex; flex-direction: column; justify-content: space-between; background: color-mix(in srgb, var(--ink) 7%, var(--bg)); transition: transform .2s; }
+  .c .tile:hover { transform: translateY(-4px) rotate(-.6deg); }
+  .c .tile:first-child { background: var(--accent); color: #0E0F0C; }
+  .c .tile h6 { font-family: var(--display); font-weight: 500; font-size: 24px; line-height: 1.1; }
+  .c .tile p { font-size: 15px; }
+  .c .tile .st { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .c .foot { background: var(--panel); color: var(--panel-ink); font-family: var(--display); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+
+  /* ===== 320px behaviour (sketch level) ===== */
+  @media (max-width: 720px) {
+    .nav, .foot, .a .hero, .a .now, .a .projects, .b .hero, .b .now, .b .projects, .c .hero, .c .projects { padding-left: 20px; padding-right: 20px; }
+    .a .now, .b .hero, .b .now, .b .projects, .c .split, .c .strip { grid-template-columns: 1fr; }
+    .a .card:nth-of-type(n) { grid-column: 1 / -1; margin-top: 0; }
+    .b .hero p { grid-column: 1; }
+    .b .now ol { columns: 1; }
+    .c .split p { padding: 24px 20px; }
+    .nav .links { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="meta">
+  <div>
+    <h1>julieryan.co.uk: three directions</h1>
+    <p>Each one is a homepage sketch at real type sizes. The intro lines and now-block items are placeholders until you answer the open question in the spec. All six fonts are free (SIL OFL) and will be self-hosted. This preview loads them from Google Fonts only for speed.</p>
+  </div>
+  <button onclick="document.body.classList.toggle('dark')">Toggle light / dark</button>
+</div>
+
+<!-- ================= A ================= -->
+<section class="dir">
+  <div class="dir-head">
+    <h2>A · Signal</h2>
+    <div class="spec">Bricolage Grotesque (display, 800) + Instrument Sans (body) · signal orange</div>
+    <div class="swatches">
+      <span class="sw"><i style="background:#FF5B1F"></i>#FF5B1F accent</span>
+      <span class="sw"><i style="background:#121212"></i>#121212</span>
+      <span class="sw"><i style="background:#F4F1EA"></i>#F4F1EA</span>
+    </div>
+  </div>
+  <div class="frame"><div class="site a">
+    <nav class="nav"><b>Julie Ryan</b><div class="links"><a href="#">Projects</a><a href="#">GitHub</a></div></nav>
+    <header class="hero">
+      <h3>I build things to <em>see</em> what happens.</h3>
+      <p>Growth PM by day. By night I make small, slightly odd tools with Claude Code: an agent that lists my old clothes, a coach that plays with my running music. This is where they live.</p>
+    </header>
+    <section class="now">
+      <div><h4>Now</h4><small>Updated 7 Dec 2026</small></div>
+      <ul>
+        <li>Building a funnel teardown generator</li>
+        <li>Training for a spring half marathon</li>
+        <li>Teaching an agent to price second-hand jeans</li>
+        <li>Reading too much about variable fonts</li>
+      </ul>
+    </section>
+    <section class="projects">
+      <h5>Projects</h5>
+      <article class="card"><span class="n">01</span><h6>Vinted listing agent</h6><p>Photos in, honest draft listings out. It never presses publish.</p><span class="tag">Live · Claude Code</span></article>
+      <article class="card"><span class="n">02</span><h6>Pace Coach</h6><p>Music that speeds up when you fade.</p><span class="tag">Live · Expo</span></article>
+      <article class="card"><span class="n">03</span><h6>Funnel teardown generator</h6><p>Point it at a signup flow and get a teardown back.</p><span class="tag">In progress</span></article>
+    </section>
+    <footer class="foot"><span>Julie Ryan · 2026</span><span>GitHub · LinkedIn</span></footer>
+  </div></div>
+  <p class="why"><b>Feel:</b> loud, poster-like, playful. The orange is used as solid blocks (the now panel, the highlighted word) with near-black text on top, never as small text on white, so it passes AA. Project cards are staggered off the grid. <b>Detail:</b> thick orange underline links that grow on hover, and the hero words stagger in on load.</p>
+</section>
+
+<!-- ================= B ================= -->
+<section class="dir">
+  <div class="dir-head">
+    <h2>B · Margin</h2>
+    <div class="spec">Fraunces (display, soft + italic) + Public Sans (body) · ultramarine</div>
+    <div class="swatches">
+      <span class="sw"><i style="background:#2B3BFF"></i>#2B3BFF accent</span>
+      <span class="sw"><i style="background:#8E98FF"></i>#8E98FF accent text, dark mode</span>
+      <span class="sw"><i style="background:#15151A"></i>#15151A</span>
+      <span class="sw"><i style="background:#FAF8F3"></i>#FAF8F3</span>
+    </div>
+  </div>
+  <div class="frame"><div class="site b">
+    <nav class="nav"><b>Julie Ryan</b><div class="links"><a href="#">Projects</a><a href="#">GitHub</a></div></nav>
+    <header class="hero">
+      <div class="side">Hello —</div>
+      <div>
+        <h3>I like taking things apart to <i>see how they tick.</i></h3>
+      </div>
+      <p>I'm Julie, a growth PM who builds side projects with Claude Code. Some are useful, some are experiments, all of them taught me something. Here's what I'm making and thinking about.</p>
+    </header>
+    <section class="now">
+      <div class="label">Lately<small>Updated 7 Dec 2026</small></div>
+      <ol>
+        <li>Building a funnel teardown generator</li>
+        <li>Training for a spring half marathon</li>
+        <li>Teaching an agent to price second-hand jeans</li>
+        <li>Reading too much about variable fonts</li>
+      </ol>
+    </section>
+    <section class="projects">
+      <div><div class="big">03</div><p>Things I've built</p></div>
+      <div>
+        <div class="row"><h6>Vinted listing agent</h6><span class="st">Live</span><p>Photos in, honest draft listings out. It never presses publish.</p></div>
+        <div class="row"><h6>Pace Coach</h6><span class="st">Live</span><p>Music that speeds up when you fade and relaxes when you push.</p></div>
+        <div class="row"><h6>Funnel teardown generator</h6><span class="st">In progress</span><p>Point it at a signup flow and get a teardown back.</p></div>
+      </div>
+    </section>
+    <footer class="foot"><span>Julie Ryan · 2026</span><span>GitHub · LinkedIn</span></footer>
+  </div></div>
+  <p class="why"><b>Feel:</b> magazine-like, warm and thoughtful. It has the most "writer" energy, so it suits the site once posts arrive. The ultramarine fills the now block as a solid band with white text. In dark mode, accent-coloured text switches to a lighter tint so it stays readable. The giant "03" is the graphic. <b>Detail:</b> project titles turn italic on hover, and links use offset underlines in the accent.</p>
+</section>
+
+<!-- ================= C ================= -->
+<section class="dir">
+  <div class="dir-head">
+    <h2>C · Night shift</h2>
+    <div class="spec">Unbounded (display, wide caps) + Atkinson Hyperlegible (body) · acid lime</div>
+    <div class="swatches">
+      <span class="sw"><i style="background:#C8F031"></i>#C8F031 accent</span>
+      <span class="sw"><i style="background:#4A5A00"></i>#4A5A00 accent text, light mode</span>
+      <span class="sw"><i style="background:#0E0F0C"></i>#0E0F0C</span>
+      <span class="sw"><i style="background:#F2F2EC"></i>#F2F2EC</span>
+    </div>
+  </div>
+  <div class="frame"><div class="site c">
+    <nav class="nav"><b>Julie Ryan</b><div class="links"><a href="#">Projects</a><a href="#">GitHub</a></div></nav>
+    <header class="hero">
+      <h3><span>Side projects,</span><span><mark>shipped</mark> after</span><span>bedtime.</span></h3>
+    </header>
+    <div class="split">
+      <p>I'm Julie. I build small tools with Claude Code to scratch my own itches, from selling old clothes to running at the right pace. Some are finished. Most are still going.</p>
+      <aside class="now">
+        <header>Now <span>7 Dec 2026</span></header>
+        <ul>
+          <li><b>01</b>Building a funnel teardown generator</li>
+          <li><b>02</b>Training for a spring half marathon</li>
+          <li><b>03</b>Teaching an agent to price second-hand jeans</li>
+          <li><b>04</b>Reading too much about variable fonts</li>
+        </ul>
+      </aside>
+    </div>
+    <section class="projects">
+      <h5>Projects</h5>
+      <div class="strip">
+        <article class="tile"><span class="st">Live · Claude Code</span><div><h6>Vinted listing agent</h6><p>Photos in, honest draft listings out. It never presses publish.</p></div></article>
+        <article class="tile"><span class="st">Live · Expo</span><div><h6>Pace Coach</h6><p>Music that speeds up when you fade.</p></div></article>
+        <article class="tile"><span class="st">In progress</span><div><h6>Funnel teardown</h6><p>Signup flow in, teardown out.</p></div></article>
+      </div>
+    </section>
+    <footer class="foot"><span>Julie Ryan · 2026</span><span>GitHub · LinkedIn</span></footer>
+  </div></div>
+  <p class="why"><b>Feel:</b> techy and energetic, with a bit of a running-kit look. It's strongest in dark mode. The lime only ever sits behind dark text, or on dark backgrounds, because it fails as text on off-white. Light mode uses a deep olive for accent text instead. Atkinson Hyperlegible is a very readable body face designed for low vision. <b>Detail:</b> tiles tilt slightly on hover, and the arrow links nudge right.</p>
+</section>
+
+</body>
+</html>

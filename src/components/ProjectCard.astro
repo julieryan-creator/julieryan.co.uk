@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import { statusLabel, type Project } from '../lib/content';
+
+interface Props {
+  project: Project;
+  index: number;
+  showThumb?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { project, index, showThumb = false, headingLevel: H = 'h3' } = Astro.props;
+const { title, summary, status, tags, thumbnail, thumbnailAlt, draft } = project.data;
+const n = String(index + 1).padStart(2, '0');
+---
+<article class="card">
+  {showThumb && thumbnail && (
+    <Image src={thumbnail} alt={thumbnailAlt ?? ''} widths={[480, 800]} sizes="(min-width: 50rem) 40vw, 100vw" class="thumb" />
+  )}
+  <span class="n serif" aria-hidden="true">{n}</span>
+  <H class="title" style={`view-transition-name: project-${project.id}`}><a href={`/projects/${project.id}`}>{title}</a><span class="go" aria-hidden="true">→</span></H>
+  <p class="summary">{summary}</p>
+  <ul class="meta" role="list">
+    <li><span class={status === 'live' ? 'pill pill--accent' : 'pill'}>{statusLabel[status]}</span></li>
+    {draft && <li><span class="pill">Draft</span></li>}
+    {tags.map((t) => <li class="tag">{t}</li>)}
+  </ul>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    border-top: var(--rule-thick) solid var(--color-ink);
+    padding-top: var(--space-m);
+    display: flex; flex-direction: column; gap: var(--space-xs);
+  }
+  .thumb { order: -1; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; margin-bottom: var(--space-s); background: var(--color-surface); }
+  .n { font-size: var(--step-2); color: var(--color-accent-ink); line-height: 1; }
+  .title { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.03em; }
+  .title a { text-decoration: none; }
+  /* Whole card is clickable; the link itself stays the accessible name. */
+  .title a::after { content: ''; position: absolute; inset: 0; }
+  .card:has(a:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: 6px; }
+  .title a:focus-visible { outline: none; }
+  .summary { color: var(--color-muted); max-width: 46ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-s); align-items: center; list-style: none; padding: 0; margin-top: var(--space-xs); }
+  .tag { font-size: var(--step--1); color: var(--color-muted); }
+  .tag::before { content: '#'; }
+
+  .title a {
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
+    background-repeat: no-repeat; background-position: 0 92%; background-size: 0% 0.18em;
+  }
+  .card:hover .title a { background-size: 100% 0.18em; }
+  .go { display: inline-block; margin-left: 0.3em; color: var(--color-accent-ink); opacity: 0; }
+  .card:hover .go, .card:has(a:focus-visible) .go { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .card { transition: transform var(--duration) var(--ease-out); }
+    .card:hover { transform: translateY(-4px); }
+    .title a { transition: background-size 320ms var(--ease-out); }
+    .go { transform: translateX(-0.4em); transition: transform 320ms var(--ease-out), opacity 200ms; }
+    .card:hover .go, .card:has(a:focus-visible) .go { transform: none; }
+    .n { transition: transform 320ms var(--ease-out); }
+    .card:hover .n { transform: translateX(0.3em); }
+  }
+</style>
